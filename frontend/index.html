@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal Handwriting Generator</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="desk">
+    <form id="form" class="notebook">
+      <header>
+        <h1>Personal Handwriting Generator</h1>
+        <p id="bank" class="bank">Checking your handwriting samples…</p>
+      </header>
+
+      <label class="field">
+        <span>Your text</span>
+        <textarea name="text" id="text" rows="12" placeholder="Agentic AI
+5 MARKS
+Q1. Explain the architecture of an AI Agent.
+Answer:
+Introduction
+An AI Agent is a system that can understand its environment...
+
+- Perception
+- Memory"></textarea>
+      </label>
+
+      <div class="grid">
+        <label class="field"><span>Layout</span>
+          <select name="layout">
+            <option value="lines" selected>Keep my line breaks</option>
+            <option value="join">Join wrapped lines (pasted PDF text)</option>
+          </select>
+        </label>
+        <label class="check check-inline"><input type="checkbox" name="smart_headings" checked> Auto title &amp; headings</label>
+      </div>
+
+      <label class="file">
+        <input type="file" name="file" id="file" accept=".txt,text/plain">
+        <span id="fileLabel">Or open a .txt file</span>
+      </label>
+
+      <details open>
+        <summary>Paper</summary>
+        <div class="grid">
+          <label class="field"><span>Size</span>
+            <select name="paper"><option>A4</option><option>A5</option><option>B5</option>
+              <option>Letter</option><option>Legal</option></select>
+          </label>
+          <label class="field"><span>Style</span>
+            <select name="style">
+              <option value="ruled">Ruled</option>
+              <option value="notebook">Notebook (Date / Page box)</option>
+              <option value="legal">Legal pad</option>
+              <option value="blank">Blank</option>
+              <option value="grid">Grid</option>
+              <option value="dotted">Dotted</option>
+            </select>
+          </label>
+          <label class="field"><span>Colour</span>
+            <select name="paper_color">
+              <option value="white">White</option><option value="bright">Bright white</option>
+              <option value="cream">Cream</option><option value="yellow">Yellow</option>
+              <option value="grey">Grey</option><option value="old">Old paper</option>
+            </select>
+          </label>
+          <label class="field"><span>Look</span>
+            <select name="effect">
+              <option value="none">Clean</option>
+              <option value="scan">Scanned</option>
+              <option value="photo">Phone photo</option>
+            </select>
+          </label>
+        </div>
+        <label class="check"><input type="checkbox" name="margin_line" checked> Red margin line</label>
+      </details>
+
+      <details open>
+        <summary>Pen &amp; ink</summary>
+        <fieldset class="inks">
+          <legend>Ink</legend>
+          <label><input type="radio" name="ink" value="blue" checked><i style="--c:#162d8c"></i>Blue</label>
+          <label><input type="radio" name="ink" value="royal"><i style="--c:#2346be"></i>Royal</label>
+          <label><input type="radio" name="ink" value="black"><i style="--c:#1c1c22"></i>Black</label>
+          <label><input type="radio" name="ink" value="red"><i style="--c:#a51919"></i>Red</label>
+          <label><input type="radio" name="ink" value="green"><i style="--c:#146937"></i>Green</label>
+          <label><input type="radio" name="ink" value="custom"><input type="color" name="ink_custom" value="#5a2882" aria-label="Custom ink colour"></label>
+        </fieldset>
+        <div class="grid">
+          <label class="field"><span>Pen</span>
+            <select name="pen"><option value="fine">Fine</option>
+              <option value="normal" selected>Normal</option><option value="bold">Bold</option></select>
+          </label>
+          <label class="field"><span>Writing size</span>
+            <select name="size"><option value="small">Small</option>
+              <option value="medium" selected>Medium</option><option value="large">Large</option></select>
+          </label>
+        </div>
+      </details>
+
+      <details open>
+        <summary>Writing style</summary>
+        <label class="field"><span>Slant <output data-for="slant">0°</output></span>
+          <input type="range" name="slant" min="-15" max="15" step="1" value="0"></label>
+        <label class="field"><span>Word spacing <output data-for="word_spacing">1.0</output></span>
+          <input type="range" name="word_spacing" min="0.6" max="2" step="0.1" value="1"></label>
+        <label class="field"><span>Letter spacing <output data-for="letter_spacing">1.0</output></span>
+          <input type="range" name="letter_spacing" min="0.3" max="2.5" step="0.1" value="1"></label>
+        <label class="field"><span>Messiness <output data-for="variation">0.8</output></span>
+          <input type="range" name="variation" min="0" max="2" step="0.1" value="0.8"></label>
+        <label class="field"><span>Line spacing</span>
+          <select name="line_spacing"><option value="compact">Compact</option>
+            <option value="normal" selected>Normal</option><option value="wide">Wide</option></select>
+        </label>
+      </details>
+
+      <details>
+        <summary>Page extras</summary>
+        <label class="field"><span>Date (written at the top)</span>
+          <input type="text" name="date" placeholder="e.g. 24/09/2026"></label>
+        <label class="check"><input type="checkbox" name="page_numbers"> Page numbers</label>
+        <div class="grid">
+          <label class="field"><span>Left margin (mm)</span><input type="number" name="margin_left" value="25" min="0" max="80"></label>
+          <label class="field"><span>Right margin (mm)</span><input type="number" name="margin_right" value="12" min="0" max="80"></label>
+          <label class="field"><span>Top margin (mm)</span><input type="number" name="margin_top" value="25" min="0" max="80"></label>
+          <label class="field"><span>Bottom margin (mm)</span><input type="number" name="margin_bottom" value="15" min="0" max="80"></label>
+        </div>
+      </details>
+
+      <label class="field"><span>Save as</span>
+        <select name="output"><option value="pdf">PDF (preview here)</option>
+          <option value="png">PNG images (zip)</option></select>
+      </label>
+
+      <button type="submit" id="go">Generate handwriting</button>
+      <p id="msg" class="msg" role="status"></p>
+
+      <footer>
+        <p>Teach it your handwriting. Print at actual size, fill in, then add photos of the pages.</p>
+        <p><a href="/api/template">Letter sheet</a> gives every single character.<br>
+          <a href="/api/copy-sheet">Copy sheet A</a> and <a href="/api/copy-sheet?set=B">Copy sheet B</a>
+          give whole words in your flowing style.</p>
+        <label class="file">
+          <input type="file" id="samples" accept="image/*" multiple>
+          <span>Add photos of filled pages</span>
+        </label>
+        <p id="sampleMsg" class="msg" role="status"></p>
+      </footer>
+    </form>
+
+    <section class="preview">
+      <div id="empty" class="empty">Your handwritten pages will appear here.</div>
+      <iframe id="pdf" title="Generated PDF" hidden></iframe>
+      <a id="download" class="download" hidden>Save PDF</a>
+    </section>
+  </main>
+  <script src="/static/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+  "_help": "What you actually wrote, when it differs from the printed sentence. page -> line -> text. Words glued together can be written as one token, e.g. tofollow.",
+  "2": {
+    "4": "What is the goal of this method?",
+    "8": "Some of thes rules are easy tofoll ow.",
+    "9": "when the load is high ,it becomes slow.",
+    "10": "The number of failure also goes up.",
+    "1": "It will gnerate an error if it fails.",
+    "3": "Security is important for evry network.",
+    "7": "For example, a usr can log in or out."
+  },
+  "3": {
+    "3": "The parser reads the program from left.",
+    "4": "to right build a parse tree.",
+    "7": "Most quick brown foxes jumps over lazy dogs",
+    "8": "why would any one reject a good idea?",
+    "9": "Given below are the key point to note.",
+    "11": "large language models predict the next word.",
+    "2": "Risk managment helps to avoid problems.",
+    "6": "Just kep the language simple and exact."
+  },
+  "4": {
+    "2": "Question 2: Explain the Waterfall Model",
+    "4": "zero or more items can be selcted.",
+    "8": "However ,this approach has limits.",
+    "9": "Hence, the final result is 96 unit,",
+    "6": "Very few peopl knew the exact size."
+  },
+  "1": {
+    "5": "The usr sends a request to the server.",
+    "7": "We can se that the cost is vry high.",
+    "11": "First, we dfine the scope of the work."
+  }
+}

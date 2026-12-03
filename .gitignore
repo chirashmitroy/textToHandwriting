@@ -1,0 +1,33 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Secrets (your Gemini API key goes here in Phase 2)
+.env
+.env.*
+
+# Generated files
+output/*
+!output/.gitkeep
+handwriting/sample_template.pdf
+handwriting/copy_sheet*.pdf
+handwriting/samples/*
+!handwriting/samples/.gitkeep
+
+# Your personal handwriting data
+handwriting/glyphs/*
+!handwriting/glyphs/.gitkeep
+handwriting/words/*
+!handwriting/words/.gitkeep
+
+# Future AI models (large files)
+models/*
+!models/.gitkeep
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
